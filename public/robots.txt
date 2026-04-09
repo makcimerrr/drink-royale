@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://drink-royale.vercel.app/sitemap.xml
