@@ -1,26 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cinzel:wght@400;700;900&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --gold: #d4af37;
+  --gold-light: #f0d060;
+  --red: #cc0000;
+  --red-dark: #8b0000;
+  --green-felt: #1a472a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-casino-red: var(--red);
+  --color-casino-red-dark: var(--red-dark);
+  --color-green-felt: var(--green-felt);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Cinzel', serif;
+}
+
+/* Casino card pattern background */
+.casino-bg {
+  background-color: #0a0a0a;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      rgba(212, 175, 55, 0.02) 20px,
+      rgba(212, 175, 55, 0.02) 21px
+    );
+}
+
+/* Barrel spin animation */
+@keyframes barrel-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(1080deg); }
+}
+
+.animate-barrel-spin {
+  animation: barrel-spin 1.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Shake animation */
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  10% { transform: translate(-8px, -4px) rotate(-2deg); }
+  20% { transform: translate(8px, 4px) rotate(2deg); }
+  30% { transform: translate(-6px, 2px) rotate(-1deg); }
+  40% { transform: translate(6px, -2px) rotate(1deg); }
+  50% { transform: translate(-4px, 4px) rotate(-2deg); }
+  60% { transform: translate(4px, -4px) rotate(2deg); }
+  70% { transform: translate(-2px, 2px) rotate(-1deg); }
+  80% { transform: translate(2px, -2px) rotate(1deg); }
+  90% { transform: translate(-1px, 1px) rotate(0deg); }
+}
+
+.animate-shake {
+  animation: shake 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* Flash red */
+@keyframes flash-red {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: rgba(204, 0, 0, 0.3); }
+}
+
+.animate-flash-red {
+  animation: flash-red 0.3s ease-in-out 3;
+}
+
+/* Pulse glow */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(212, 175, 55, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.8), 0 0 40px rgba(212, 175, 55, 0.4); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Suspense bar */
+@keyframes suspense-fill {
+  0% { width: 0%; }
+  60% { width: 85%; }
+  80% { width: 92%; }
+  100% { width: 100%; }
+}
+
+.animate-suspense {
+  animation: suspense-fill 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Confetti */
+@keyframes confetti-fall {
+  0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+.animate-confetti {
+  animation: confetti-fall 3s linear forwards;
+}
+
+/* Fade in */
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out;
+}
+
+/* Eliminated strikethrough */
+@keyframes strike {
+  0% { width: 0; }
+  100% { width: 100%; }
+}
+
+/* Chip decoration */
+.chip {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px dashed rgba(212, 175, 55, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* Card flip animation */
+@keyframes card-flip {
+  0% { transform: scaleX(1); }
+  50% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+.animate-card-flip {
+  animation: card-flip 0.6s ease-in-out;
+}
+
+/* Purple glow */
+.purple-glow {
+  box-shadow: 0 0 15px rgba(147, 51, 234, 0.3), 0 0 30px rgba(147, 51, 234, 0.1);
+}
+
+.purple-glow:hover {
+  box-shadow: 0 0 25px rgba(147, 51, 234, 0.5), 0 0 50px rgba(147, 51, 234, 0.2);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 3px;
 }
